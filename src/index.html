@@ -35,19 +35,23 @@
       </form>
 
       <!-- Dynamic Feedback & Result Sections with ARIA Live Regions (DR-03) -->
-      <div id="error-container" class="alert-box error-alert hidden" role="alert" aria-live="assertive">
-        <span class="alert-icon" aria-hidden="true">&#9888;</span>
-        <p id="error-message" class="alert-text"></p>
+      <div role="alert" aria-live="assertive">
+        <div id="error-container" class="alert-box error-alert hidden">
+          <span class="alert-icon" aria-hidden="true">&#9888;</span>
+          <p id="error-message" class="alert-text"></p>
+        </div>
       </div>
 
-      <div id="result-container" class="result-box hidden" role="status" aria-live="polite">
-        <div class="result-header">
-          <span class="result-label">Tracking Number</span>
-          <span id="result-tracking-num" class="result-value"></span>
-        </div>
-        <div class="result-body">
-          <span class="result-label">Current Status</span>
-          <span id="result-status-badge" class="status-badge"></span>
+      <div role="status" aria-live="polite">
+        <div id="result-container" class="result-box hidden">
+          <div class="result-header">
+            <span class="result-label">Tracking Number</span>
+            <span id="result-tracking-num" class="result-value"></span>
+          </div>
+          <div class="result-body">
+            <span class="result-label">Current Status</span>
+            <span id="result-status-badge" class="status-badge"></span>
+          </div>
         </div>
       </div>
     </section>

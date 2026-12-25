@@ -81,8 +81,12 @@ describe('TrackerService unit tests', () => {
     });
 
     test('accepts 5-character and 20-character boundaries', () => {
-      assert.equal(TrackerService.getPackageStatus('ABCDE').success, false);
-      assert.equal(TrackerService.getPackageStatus('AAAAAAAAAAAAAAAAAAAA').success, false);
+      const notFound = 'Package not found. Please check the tracking number.';
+      for (const boundary of ['ABCDE', 'AAAAAAAAAAAAAAAAAAAA']) {
+        const result = TrackerService.getPackageStatus(boundary);
+        assert.equal(result.success, false);
+        assert.equal(result.error, notFound);
+      }
     });
 
     test('rejects values below and above length boundaries', () => {
