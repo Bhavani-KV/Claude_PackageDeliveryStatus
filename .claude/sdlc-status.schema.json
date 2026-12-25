@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDLC pipeline status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "source", "stages"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "For artifact/<Jira-ID>/status.json, the normalized Jira ID. Historical status files may use descriptive source text."
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirements",
+        "architecture",
+        "design_review",
+        "implementation_planning",
+        "implementation",
+        "code_review",
+        "verification",
+        "pr"
+      ],
+      "properties": {
+        "requirements": { "$ref": "#/$defs/stage" },
+        "architecture": { "$ref": "#/$defs/stage" },
+        "design_review": { "$ref": "#/$defs/stage" },
+        "implementation_planning": { "$ref": "#/$defs/stage" },
+        "implementation": { "$ref": "#/$defs/stage" },
+        "code_review": { "$ref": "#/$defs/stage" },
+        "verification": { "$ref": "#/$defs/stage" },
+        "pr": { "$ref": "#/$defs/stage" }
+      }
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "approval", "artifact", "evidence", "notes"],
+      "properties": {
+        "state": {
+          "enum": ["not_started", "in_progress", "blocked", "completed"]
+        },
+        "approval": {
+          "enum": ["unknown", "pending", "approved", "not_required"]
+        },
+        "artifact": { "type": ["string", "null"] },
+        "evidence": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "approval": { "const": "approved" } } },
+          "then": { "properties": { "evidence": { "type": "string", "minLength": 1 } } }
+        }
+      ]
+    }
+  }
+}

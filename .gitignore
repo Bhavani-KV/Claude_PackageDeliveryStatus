@@ -1,0 +1,7 @@
+node_modules/
+.vscode/
+history/
+.env
+.env.*
+.claude/settings.local.json
+.mcp.local.json
