@@ -53,11 +53,11 @@
       "notes": "AC1-AC7 met. AC8 unverified: manual screen reader check (T5) deferred by user. Awaiting verification approval."
     },
     "pr": {
-      "state": "in_progress",
+      "state": "completed",
       "approval": "approved",
       "artifact": "artifact/KAN-1/pr-description.md",
       "evidence": "User reply: \"Approve the PR description. Commit and push to feature/KAN-1-claude. Provide the PR creation link. Do not merge.\"",
-      "notes": "pr-description.md prepared; awaiting approval. Nothing committed, pushed or created; each needs separate authorization. Branch feature/KAN-1-claude and main at 11ae9fe, changes uncommitted. GitHub MCP failed to connect (HTTP 401, token authentication failed): PR creation is blocked until the token is fixed."
+      "notes": "pr-description.md prepared; awaiting approval. Nothing committed, pushed or created; each needs separate authorization. Branch feature/KAN-1-claude and main at 11ae9fe, changes uncommitted. GitHub MCP failed to connect (HTTP 401, token authentication failed): PR creation is blocked until the token is fixed. | PR created by the user and confirmed via GitHub API: https://github.com/Bhavani-KV/Claude_PackageDeliveryStatus/pull/1 (open, not merged, head e1b6687)."
     }
   }
 }
